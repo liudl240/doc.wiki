@@ -145,9 +145,10 @@ systemctl start jenkins
 ---
 ## 配置jenkins+gitlab
 * 在gitlab中创建一个项目
-
+> 点击New project,输入Project name：james_test,再点击Create Project，完成配置。
 * 配置jenkins
-
+* **配置ssh**
+* **配置**
 * 通过生产的Secret token以及GitLab webhook URL配置gitlab
 
 * 测试
