@@ -81,7 +81,9 @@ export CLASSPATH=.:${JAVA_HOME}/jre/lib/rt.jar:${JAVA_HOME}/lib/dt.jar:${JAVA_HO
 export PATH=$PATH:${JAVA_HOME}/bin
 ```
 * 加载配置新配置文件：
-<code>source /etc/profile<code>
+```
+source /etc/profile
+```
 * 检查是否安装成功：
 ```
 #java -version
