@@ -1,15 +1,18 @@
 # gitlab+jenkins实现持续集成
 ---
 ## 前言
->>>**_为什么需要部署持续化集成_**<br>
+>>**_为什么需要部署持续化集成_**<br>
 
->>原因如下：<br>
+>~没有持续化集成：~
 
->~没有持续化集成：~<br>
-在没有持续化集成的时候，我们整个流程是：<br>
-开发人员开发完成项目，提交到项目软件包到运维，上线部署，运维部署，
->_有持续化集成：_<br>
 
+开发人员开发完成项目，提交到项目软件到运维，上线部署，运维部署,部署成功，测试人员测试
+
+>_有持续化集成：_
+
+开发人员开发完成项目，提交到项目软件到到gitlab，上传到gitlab之后通过webhook触发jenkins实现自动部署。测试人员测试。
+
+---
 ## 搭建gitlab
 
 * 安装gitlab：<br>
@@ -35,7 +38,7 @@ gitlab-ctl start
 
 * 修改成功后登陆
 
-**_备份以后的gitlab中的文件_**
+**_定期备份gitlab中的文件_**
 * 备份脚本
 ```
 cat  /SHELL/gitlab_bak.sh 
@@ -59,5 +62,34 @@ backup
 ```
 0 6 * * *  /SHELL/gitlab_bak.sh
 ```
-
+---
 ## 搭建jenkins
+***
+### 安装java
+* 安装JDK
+```
+cd /DOWNLOAD/
+wget http://download.oracle.com/otn-pub/java/jdk/8u191-b12/2787e4a523244c269598db4e85c51e0c/jdk-8u191-linux-x64.tar.gz
+tar -xf jdk-8u191-linux-x64.tar.gz
+```
+* 修改配置文件：
+```
+vim /etc/profile #使用vim打开文件，并在最后添加入下面的配置信息
+#java environment
+export JAVA_HOME=/usr/local/src/jdk1.8.0_131
+export CLASSPATH=.:${JAVA_HOME}/jre/lib/rt.jar:${JAVA_HOME}/lib/dt.jar:${JAVA_HOME}/lib/tools.jar
+export PATH=$PATH:${JAVA_HOME}/bin
+```
+* 加载配置新配置文件：
+<code>source /etc/profile<code>
+* 检查是否安装成功：
+```
+#java -version
+java version "1.8.0_131"
+Java(TM) SE Runtime Environment (build 1.8.0_131-b11)
+Java HotSpot(TM) 64-Bit Server VM (build 25.131-b11, mixed mode)
+```
+>出现上面文本即说明安装成功
+***
+### 安装jenkins
+***
