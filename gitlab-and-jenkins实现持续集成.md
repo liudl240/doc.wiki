@@ -93,3 +93,39 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.131-b11, mixed mode)
 ***
 ### 安装jenkins
 ***
+* 安装jenkins
+```
+cd /DOWNLOAD/
+wget https://pkg.jenkins.io/redhat/jenkins-2.149-1.1.noarch.rpm
+yum -y install jenkins-2.149-1.1.noarch.rpm
+```
+* 修改配置文件：
+/etc/sysconfig/jenkins
+JENKINS_USER="root"
+JENKINS_PORT="8099"
+* 别名java到/usr/bin/java：
+ln -s /usr/local/src2/jdk1.8.0_131/bin/java /usr/bin/java
+>>没有别名到该位置，或者java没有在该位置启动时候会出现如下报错：
+```
+systemctl status jenkins
+● jenkins.service - LSB: Jenkins Automation Server
+Loaded: loaded (/etc/rc.d/init.d/jenkins; bad; vendor preset: disabled)
+Active: failed (Result: exit-code) since Thu 2018-11-01 04:34:13 EDT; 1min 9s ago
+Docs: man:systemd-sysv-generator(8)
+Process: 13352 ExecStart=/etc/rc.d/init.d/jenkins start (code=exited, status=1/FAILURE)
+				
+Nov 01 04:34:13 localhost.localdomain systemd[1]: Starting LSB: Jenkins Automation Server...
+Nov 01 04:34:13 localhost.localdomain runuser[13357]: pam_unix(runuser:session): session opened for user root by (uid=0)
+Nov 01 04:34:13 localhost.localdomain jenkins[13352]: Starting Jenkins bash: /usr/bin/java: No such file or directory
+Nov 01 04:34:13 localhost.localdomain runuser[13357]: pam_unix(runuser:session): session closed for user root
+Nov 01 04:34:13 localhost.localdomain jenkins[13352]: [FAILED]
+Nov 01 04:34:13 localhost.localdomain systemd[1]: jenkins.service: control process exited, code=exited status=1
+Nov 01 04:34:13 localhost.localdomain systemd[1]: Failed to start LSB: Jenkins Automation Server.
+Nov 01 04:34:13 localhost.localdomain systemd[1]: Unit jenkins.service entered failed state.
+Nov 01 04:34:13 localhost.localdomain systemd[1]: jenkins.service failed
+```
+* 启动服务，并实现开机自启
+```
+systemctl enable jenkins
+systemctl start jenkins
+```
