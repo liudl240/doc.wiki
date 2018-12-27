@@ -6,11 +6,11 @@
 >~没有持续化集成：~
 
 
-开发人员开发完成项目，提交到项目软件到运维，上线部署，运维部署,部署成功，测试人员测试
+>开发人员开发完成项目，提交到项目软件到运维，上线部署，运维部署,部署成功，测试人员测试
 
 >_有持续化集成：_
 
-开发人员开发完成项目，提交到项目软件到到gitlab，上传到gitlab之后通过webhook触发jenkins实现自动部署。测试人员测试。
+>开发人员开发完成项目，提交到项目软件到到gitlab，上传到gitlab之后通过webhook触发jenkins实现自动部署。测试人员测试。
 
 ---
 ## 搭建gitlab
@@ -62,6 +62,9 @@ backup
 ```
 0 6 * * *  /SHELL/gitlab_bak.sh
 ```
+* 其他的
+> 禁止注册
+>
 ---
 ## 搭建jenkins
 ***
@@ -131,3 +134,21 @@ Nov 01 04:34:13 localhost.localdomain systemd[1]: jenkins.service failed
 systemctl enable jenkins
 systemctl start jenkins
 ```
+* 登录jenkins，修改密码
+>进入选择jenkins插件，选择none，然后install
+* 安装插件
+>点击系统管理，点击插件管理，点击Available，选择下面的插件安装后并且重启jenkins即可<br>
+>插件列表：Gitlab Hook、Build Authorization Token Root、Publish Over SSH、Gitlab Authentication、Gitlab、Git Parameter
+* 其他
+>禁止注册<br>
+>禁止非登录的用户查看<br>
+---
+## 配置jenkins+gitlab
+* 在gitlab中创建一个项目
+
+* 配置jenkins
+
+* 通过生产的Secret token以及GitLab webhook URL配置gitlab
+
+* 测试
+
