@@ -148,8 +148,13 @@ systemctl start jenkins
 > 点击New project,输入Project name：james_test,再点击Create Project，完成配置。
 * 配置jenkins
 * **配置ssh**
+> 点击系统管理，选择系统设置，找到Publish over SSH，配置SSH Server，测试成功即可
 * **配置**
-* 通过生产的Secret token以及GitLab webhook URL配置gitlab
+> 点击New 任务，输入item名字，点击构建自由风格的软件项目，点击ok
 
+>点击完ok，跳转到配置页面，输入描述，选择git代码管理，配置好git，选择Build when a change is pushed to GitLab. GitLab webhook URL: http://www.XXX.com:8099/project/james_test,点击Generate生成Secret token，点击。
+
+* 通过jenkins生成的Secret token以及GitLab webhook URL配置gitlab
+> 在gitlab的james_test项目中点击Settings,点击Integrations,输入URL以及Secret Token，选择需要触发的事件，点击add webhook,即可。
 * 测试
 
