@@ -2,6 +2,6 @@
 
 ## 添加swap 分区
 
-## gitlab+jenkins实现持续化部署
+## [gitlab+jenkins实现持续化部署](https://github.com/liudl240/doc/wiki/gitlab-and-jenkins%E5%AE%9E%E7%8E%B0%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90)
 
 ## 
