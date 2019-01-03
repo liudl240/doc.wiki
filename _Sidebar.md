@@ -1,1 +1,0 @@
-gitlab+jenkins实现持续集成
