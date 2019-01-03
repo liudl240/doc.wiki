@@ -1,1 +1,3 @@
-Welcome to the doc wiki!
+# 运维上遇到的一些问题记载
+
+## 添加swap 分区
