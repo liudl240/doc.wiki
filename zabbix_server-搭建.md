@@ -2,7 +2,8 @@
 > 搭建zabbix_server 来实时监控服务器的情况
 ## postgres 数据库搭建
 ```
-
+docker pull postgres
+docker run --name postgres -e POSTGRES_PASSWORD=mysecretpassword -d postgres
 ```
 ## zabbix-web 搭建
 ```
